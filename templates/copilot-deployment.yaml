@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: copilot
-          image: {{ .Values.tenjinkairo.image | default "registry.yethi.in/products/tenjin-workbench/copilot-service:epic-te-8091" }}
+          image: {{ .Values.tenjinkairo.image | default "yethitech/tenjin-kairo:4.20.0" }}
           imagePullPolicy: Always
 
           ports:

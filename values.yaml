@@ -47,7 +47,7 @@ environment:
   ELASTIC_SECURETYPE: "http"
 
 tenjinkairo:
-  image: "registry.yethi.in/products/tenjin-workbench/copilot-service:epic-te-8091"
+  image: "yethitech/tenjin-kairo:4.20.0"
 
   # Existing configuration
   VECTOR_STORE_ID: ""
@@ -90,7 +90,7 @@ tenjinkairo:
     storageClassName: <nfs-storageclassname>
 
 tenjincore:
-  image: "registry.yethi.in/products/tenjin-workbench/tenjin-workbench:dev-te-8091--latest"
+  image: "yethitech/tenjin-enterprise:4.20.0"
   TENJIN_DEFAULT_USER_PASSWORD: ""
   TENJIN_BASE_URL: ""
   TENJIN_ALLOWED_URL: ""

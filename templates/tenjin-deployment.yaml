@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -14,9 +15,30 @@ spec:
       labels:
         app: tenjin
     spec:
+      initContainers:
+        - name: wait-for-dependencies
+          image: busybox:1.36
+          command:
+            - "/bin/sh"
+            - "-c"
+            - |
+              until nc -z {{ .Release.Name }}-elasticsearch 9200; do
+                echo "Waiting for Elasticsearch..."
+                sleep 5
+              done
+
+              {{- if eq (.Values.database.type | default "postgres") "postgres" }}
+              until nc -z {{ .Release.Name }}-postgres 5432; do
+                echo "Waiting for PostgreSQL..."
+                sleep 5
+              done
+              {{- end }}
+
+              echo "All dependencies are available."
+
       containers:
         - name: tenjin-core
-          image: {{ .Values.tenjincore.image | default "registry.yethi.in/products/tenjin-workbench/tenjin-workbench:dev-te-8091--latest" }}
+          image: {{ .Values.tenjincore.image | default "yethitech/tenjin-enterprise:4.20.0" }}
           imagePullPolicy: Always
 
           ports:
@@ -37,19 +59,6 @@ spec:
 
       imagePullSecrets:
         - name: gitlab-auth
-
-      initContainers:
-        - name: wait-for-dependencies
-          image: busybox
-          command:
-            - "/bin/sh"
-            - "-c"
-            - >
-              until nc -zv {{ .Release.Name }}-elasticsearch 9200 &&
-              nc -zv {{ .Release.Name }}-postgres 5432; do
-                echo "Waiting for dependencies to be available..."
-                sleep 5
-              done
 
 ---
 apiVersion: v1
