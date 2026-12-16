@@ -102,11 +102,31 @@ tenjincore:
   COOKIE_SECURE: "false"
   SSL_ENABLED: "false"
 
-pgadmin:
-  image: "dpage/pgadmin4:8.5"
-  email: admin@yethi.in
-  password: admin123
-  persistence:
-    accessMode: ReadWriteOnce
-    size: 2Gi
-    storageClassName: standard
+
+kairoSandbox:
+  enabled: true
+
+  replicaCount: 1
+
+  image:
+    repository: registry.yethi.in/products/tenjin-workbench/copilot-service/tenjin-kairo-sandbox
+    tag: "TE-8523"
+    pullPolicy: Always
+
+  service:
+    type: ClusterIP
+    port: 8080
+
+  environment:
+    SANDBOX_API_TOKEN: "your-token-here"
+    SANDBOX_MAX_CONCURRENCY: "2"
+    SANDBOX_JOB_MEMORY_MB: "768"
+    SANDBOX_JOB_TIMEOUT_SECONDS: "100"
+
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1500m"
+      memory: "2Gi"

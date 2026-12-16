@@ -1,0 +1,17 @@
+{{- if .Values.kairoSandbox.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-kairo-sandbox
+  labels:
+    app: kairo-sandbox
+spec:
+  type: {{ .Values.kairoSandbox.service.type | default "ClusterIP" }}
+  selector:
+    app: kairo-sandbox
+  ports:
+    - name: http
+      port: {{ .Values.kairoSandbox.service.port | default 8080 }}
+      targetPort: 8080
+      protocol: TCP
+{{- end }}

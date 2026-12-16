@@ -1,0 +1,11 @@
+{{- if .Values.kairoSandbox.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-kairo-sandbox-config
+data:
+  SANDBOX_API_TOKEN: {{ .Values.kairoSandbox.environment.SANDBOX_API_TOKEN | quote }}
+  SANDBOX_MAX_CONCURRENCY: {{ .Values.kairoSandbox.environment.SANDBOX_MAX_CONCURRENCY | default "2" | quote }}
+  SANDBOX_JOB_MEMORY_MB: {{ .Values.kairoSandbox.environment.SANDBOX_JOB_MEMORY_MB | default "768" | quote }}
+  SANDBOX_JOB_TIMEOUT_SECONDS: {{ .Values.kairoSandbox.environment.SANDBOX_JOB_TIMEOUT_SECONDS | default "100" | quote }}
+{{- end }}

@@ -3,12 +3,12 @@ entries:
   tenjin-workbench:
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2026-12-16T16:15:58.2840365+05:30"
+    created: "2026-12-16T19:41:57.3743253+05:30"
     description: A Helm chart for Kubernetes
-    digest: 84d064b5635df621a90718f287a5d4cab3ed221d5c5e59d47d5b0553bdfa0f39
+    digest: 50fcd82b9f6fe687c198024da837521cd988bbec3d8136ac69f190fd26455920
     name: tenjin-workbench
     type: application
     urls:
     - https://yethi-tech.github.io/tenjin-workbench-on-premises/version-4.20.0/tenjin-workbench-4.20.0.tgz
     version: 4.20.0
-generated: "2026-12-16T16:15:58.2791434+05:30"
+generated: "2026-12-16T19:41:57.3715115+05:30"

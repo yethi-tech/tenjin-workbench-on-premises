@@ -1,0 +1,64 @@
+{{- if .Values.kairoSandbox.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-kairo-sandbox
+  labels:
+    app: kairo-sandbox
+spec:
+  replicas: {{ .Values.kairoSandbox.replicaCount | default 1 }}
+  selector:
+    matchLabels:
+      app: kairo-sandbox
+  template:
+    metadata:
+      labels:
+        app: kairo-sandbox
+    spec:
+      containers:
+        - name: kairo-sandbox
+          image: "{{ .Values.kairoSandbox.image.repository | default "registry.yethi.in/products/tenjin-workbench/copilot-service/tenjin-kairo-sandbox" }}:{{ .Values.kairoSandbox.image.tag | default "TE-8523" }}"
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
+              name: http
+
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-kairo-sandbox-config
+
+          resources:
+            {{- toYaml .Values.kairoSandbox.resources | nindent 12 }}
+
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - SETUID
+                - SETGID
+                - CHOWN
+
+          volumeMounts:
+            - name: work-volume
+              mountPath: /work
+            - name: tmp-volume
+              mountPath: /tmp
+
+      volumes:
+        - name: work-volume
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+
+        - name: tmp-volume
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi
+
+      imagePullSecrets:
+        - name: gitlab-auth
+{{- end }}
